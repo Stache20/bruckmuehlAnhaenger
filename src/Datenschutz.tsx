@@ -1,4 +1,5 @@
 import { Card, Text } from '@mantine/core';
+import CONTACT from './contactInfo';
 
 function Datenschutzerklärung() {
   return (
@@ -17,11 +18,11 @@ function Datenschutzerklärung() {
 <p>Dieser Information können Sie auch entnehmen, welche Rechte Sie hinsichtlich des Datenschutzes haben.</p>
 
 <p>Verantwortlich für die Datenverarbeitung:<br /> 
-Esso Tankstelle Bruckmühl<br /> 
-Albert Stahuber<br /> 
-Gewerbegebiet Obere Eichpold, Albert-Mayer-Straße 22, 83052 Bruckmühl<br /> 
-Telefon: +49 8062 7187<br/>
-Email: partner-7482@de.eg.group</p>
+{CONTACT.name}<br />
+Albert Stahuber<br />
+{CONTACT.address}<br />
+Telefon: {CONTACT.phone}<br/>
+Email: {CONTACT.email}</p>
 
 
 <p>Wir haben einen Datenschutzbeauftragten bestellt:</p>

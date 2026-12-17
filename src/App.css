@@ -4,6 +4,23 @@
   height: 100%;
 }
 
+/*
+  Links im Fliesstext (Impressum, Datenschutz, AGB) statt Browser-Blau im
+  Gruen der Seite - #0CA678 entspricht Mantine teal.7, also der Farbe der
+  Buttons und der Hervorhebung in der Ueberschrift.
+  Element-Selektor mit Absicht: Mantine-Komponenten (Buttons, Footer,
+  Kontaktkarte) stylen ueber Klassen und bleiben daher unveraendert.
+*/
+a,
+a:visited {
+  color: #0ca678;
+}
+
+a:hover,
+a:focus {
+  color: #099268;
+}
+
 .cookie-banner {
   position: fixed;
   top: 50%;

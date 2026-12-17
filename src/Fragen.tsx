@@ -1,5 +1,6 @@
 import { Container, Title, Accordion, createStyles, rem, Text } from '@mantine/core';
 import { IconPlus } from '@tabler/icons-react';
+import CONTACT from './contactInfo';
 
 
 const useStyles = createStyles((theme) => ({
@@ -51,7 +52,7 @@ export function FaqSimple() {
  variant="separated">
         <Accordion.Item className={classes.item} value="reset-password">
           <Accordion.Control>Wie kann ich Reservieren?</Accordion.Control>
-          <Accordion.Panel>{answerOne}<Text component='a' href={'Tel:+4980627187'}>+49 (8062) 7187.</Text></Accordion.Panel>
+          <Accordion.Panel>{answerOne}<Text component='a' href={CONTACT.phoneHref}>{CONTACT.phone}.</Text></Accordion.Panel>
         </Accordion.Item>
 
         <Accordion.Item className={classes.item} value="another-account">
@@ -61,7 +62,7 @@ export function FaqSimple() {
 
         <Accordion.Item className={classes.item} value="newsletter">
           <Accordion.Control>Gibt es längere vermietungen als die Tarife angegeben?</Accordion.Control>
-          <Accordion.Panel>{answerThree}<Text component='a' href={'Tel:+4980627187'}>+49 (8062) 7187.</Text></Accordion.Panel>
+          <Accordion.Panel>{answerThree}<Text component='a' href={CONTACT.phoneHref}>{CONTACT.phone}.</Text></Accordion.Panel>
         </Accordion.Item>
 
         <Accordion.Item className={classes.item} value="credit-card">

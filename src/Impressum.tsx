@@ -1,5 +1,6 @@
 import Geschäftsbedingungen from "./Geschäftsbedingungen"
 import { Text, Card} from "@mantine/core"
+import CONTACT from "./contactInfo"
 
 function Impressum() {
 
@@ -12,12 +13,18 @@ function Impressum() {
             <Text mt="xs" color="dimmed"> <h1>Impressum</h1></Text>
         <Text mt="xs" color="dimmed" size="sm">
         <div>
-      <p>Esso Tankstelle Bruckmühl</p>
+      <p>{CONTACT.name}</p>
       <p>Geschäftsführer Albert Stahuber</p>
-      <p>Address: Gewerbegebiet Obere Eichpold, Albert-Mayer-Straße 22, 83052 Bruckmühl</p>
-      <p>Email: partner-7482@de.eg.group</p>
-      <p>Telefon: +49 8062 7187</p>
-      <p>Fax: +49 8062 7189</p>
+      <p>Address: {CONTACT.address}</p>
+      <p>Email: <a href={CONTACT.emailHref}>{CONTACT.email}</a></p>
+      <p>Telefon: <a href={CONTACT.phoneHref}>{CONTACT.phone}</a></p>
+      <p>Webseite: <a href={CONTACT.website} target="_blank" rel="noopener noreferrer">{CONTACT.websiteLabel}</a></p>
+      <p>Öffnungszeiten:</p>
+      <ul>
+        {CONTACT.openingHours.map((line) => (
+          <li key={line}>{line}</li>
+        ))}
+      </ul>
       <p>UST-ID: DE245901134 </p>
     </div>
             </Text>

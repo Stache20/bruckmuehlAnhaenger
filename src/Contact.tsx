@@ -1,5 +1,6 @@
 import { createStyles, ThemeIcon, Text, SimpleGrid, Box, Stack } from '@mantine/core';
-import { IconHome2, IconAppWindow, IconSun, IconPhone, IconMapPin, IconAt } from '@tabler/icons-react';
+import { IconHome2, IconAppWindow, IconSun, IconPhone, IconMapPin, IconAt, IconWorld } from '@tabler/icons-react';
+import CONTACT from './contactInfo';
 
 
 type ContactIconVariant = 'white' | 'gradient';
@@ -81,11 +82,23 @@ interface ContactIconsListProps {
 }
 
 const MOCKDATA = [
-    { title: 'Esso Tankstelle Bruckmühl', description: 'Albert Stahuber e.K.', link:'./impressum', icon: IconHome2 },
-    { title: 'Email', description: 'partner-7482@de.eg.group',link:'mailto:partner-7482@de.eg.group', icon: IconAt },
-  { title: 'Telefon', description: '+49 (8062) 7187', link:'tel:+49 (8062) 7187',icon: IconPhone },
-  { title: 'Addresse', description: 'Albert-Mayer-Straße 22, 83052 Bruckmühl',link:'./impressum', icon: IconMapPin },
-  { title: 'Öffnungszeiten', description: '24 Stunden',link:'/', icon: IconSun },
+    { title: CONTACT.name, description: CONTACT.owner, link:'./impressum', icon: IconHome2 },
+    { title: 'Email', description: CONTACT.email, link: CONTACT.emailHref, icon: IconAt },
+  { title: 'Telefon', description: CONTACT.phone, link: CONTACT.phoneHref, icon: IconPhone },
+  { title: 'Addresse', description: CONTACT.address, link:'./impressum', icon: IconMapPin },
+  {
+    title: 'Öffnungszeiten',
+    description: (
+      <>
+        {CONTACT.openingHours.map((line) => (
+          <span key={line} style={{ display: 'block' }}>{line}</span>
+        ))}
+      </>
+    ),
+    link: CONTACT.website,
+    icon: IconSun,
+  },
+  { title: 'Tabak & Post Bruckmühl', description: CONTACT.websiteLabel, link: CONTACT.website, icon: IconWorld },
   { title: 'Webseite', description: 'Hosting und Code dieser Seite <> von Webpretzel.ca bereitgestellt',link:'https://webpretzel.ca/', icon: IconAppWindow }
 
 ];

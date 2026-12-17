@@ -2,6 +2,7 @@ import {createStyles, Accordion, rem, ThemeIcon, List, Card, Text, Button, useMa
 import Main from './Main'
 import { IconCaravan, IconPlus } from '@tabler/icons-react';
 import ContactIcons from './Contact';
+import CONTACT from './contactInfo';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
@@ -163,7 +164,7 @@ function AnhaengerS() {
       </Accordion.Item>
       <Accordion.Item  value="contact">
         <Accordion.Control style={{ color: 'teal.7'}}>Jetzt Reservieren</Accordion.Control>
-        <Accordion.Panel>Bitte Reservieren Sie telefonisch unter <Text component='a' href={'Tel:+4980627187'}>+49 (8062) 7187.</Text></Accordion.Panel>
+        <Accordion.Panel>Bitte Reservieren Sie telefonisch unter <Text component='a' href={CONTACT.phoneHref}>{CONTACT.phone}.</Text></Accordion.Panel>
       </Accordion.Item>
 
       <Accordion.Item  value="mehr">

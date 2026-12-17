@@ -1,6 +1,7 @@
-import { createStyles, Title, Text, Button, Container, rem } from '@mantine/core';
+import { createStyles, Title, Text, Button, Container, Anchor, rem } from '@mantine/core';
 import { useScrollIntoView } from '@mantine/hooks';
 import Main from './Main'
+import CONTACT from './contactInfo';
 
 const useStyles = createStyles((theme) => ({
   wrapper: {
@@ -108,8 +109,13 @@ export function HeroText() {
           <Text ta='center' component="span" className={classes.highlight} inherit>
             AnhängerVerleih
           </Text>
-          <Text size={25}>In der Esso-Tankstelle</Text>
-          <Text size={25}>Albert-Mayer-Straße 22, 83052 Bruckmühl </Text>
+          <Text size={25}>In der {CONTACT.name}</Text>
+          <Text size={25}>{CONTACT.address}</Text>
+          <Text size={20}>
+            <Anchor color="teal.7" href={CONTACT.website} target="_blank" rel="noopener noreferrer">
+              {CONTACT.websiteLabel}
+            </Anchor>
+          </Text>
         </Title>
 
         <Container p={0} size={600}>
